@@ -77,3 +77,26 @@ SELECT status,
 COUNT(*) AS order_count 
 FROM orders
 GROUP BY status;
+
+-- Tier 3 - Combining Tables with JOINs --
+
+-- Q15
+SELECT b.title, CONCAT(a.first_name, ' ', a.last_name) AS author_name
+FROM books b
+JOIN authors a
+ON b.author_id = a.author_id;
+
+-- Q16 
+SELECT b.title, g.name AS genre
+FROM books b
+JOIN genres g
+ON b.genre_id = g.genre_id; 
+
+-- Q17
+SELECT o.order_date, o.order_date,
+CONCAT(c.first_name, ' ', c.last_name) AS customer_name 
+FROM orders o
+JOIN customers c 
+ON o.customer_id = c.customer_id;
+
+
