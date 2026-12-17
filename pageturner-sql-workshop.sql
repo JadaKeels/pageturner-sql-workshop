@@ -160,3 +160,57 @@ JOIN reviews r
 ON b.book_id = r.book_id
 GROUP BY b.book_id, b.title
 ORDER BY total_reviews DESC LIMIT 1;
+
+-- Tier 5 — Stretch Challeng --
+
+-- Q26
+SELECT b.title, SUM(oi.quantity) AS total_copies
+FROM books b
+JOIN order_items oi
+ON b.book_id = oi.book_id
+GROUP BY b.book_id, b.title
+ORDER BY total_copies DESC
+LIMIT 1;
+
+-- Q27
+SELECT g.name, SUM(oi.quantity * oi.unit_price) AS total_revenue
+FROM genres g
+JOIN books b
+ON g.genre_id = b.genre_id
+JOIN order_items oi
+ON b.book_id = oi.book_id
+GROUP BY g.genre_id, g.name
+ORDER BY total_revenue DESC;
+
+-- Q28
+SELECT CONCAT(c.first_name,' ',c.last_name) AS customer_name, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers c
+JOIN orders o
+ON c.customer_id = o.customer_id
+JOIN order_items oi
+ON o.order_id = oi.order_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY total_spent DESC;
+
+-- Q29
+SELECT CONCAT(a.first_name,' ',a.last_name) AS author_name, ROUND(AVG(r.rating),2) AS average_rating
+FROM authors a
+JOIN books b
+ON a.author_id = b.author_id
+JOIN reviews r
+ON b.book_id = r.book_id
+GROUP BY a.author_id, a.first_name, a.last_name
+ORDER BY average_rating DESC
+LIMIT 1;
+
+-- Q30
+SELECT g.name, b.title, b.price
+FROM genres g
+JOIN books b
+ON g.genre_id = b.genre_id
+WHERE b.price =
+(
+   SELECT MAX(b2.price)
+   FROM books b2
+   WHERE b2.genre_id = g.genre_id
+);
