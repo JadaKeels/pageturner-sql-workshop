@@ -124,3 +124,39 @@ FROM books b
 JOIN reviews r ON b.book_id = r.book_id
 GROUP BY b.book_id, b.title;
 
+-- Tier 4 — Subqueries & Nested Questions --
+
+-- Q22
+SELECT *
+FROM books
+WHERE price >
+(
+   SELECT AVG(price)
+   FROM books
+);
+
+-- Q23
+SELECT *
+FROM books
+WHERE book_id NOT IN
+(
+   SELECT book_id
+   FROM order_items
+);
+
+-- Q24
+SELECT *
+FROM customers
+WHERE customer_id NOT IN
+(
+   SELECT customer_id
+   FROM orders
+);
+
+-- Q25
+SELECT b.title, COUNT(r.review_id) AS total_reviews
+FROM books b
+JOIN reviews r
+ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title
+ORDER BY total_reviews DESC LIMIT 1;
