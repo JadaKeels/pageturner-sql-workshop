@@ -93,10 +93,34 @@ JOIN genres g
 ON b.genre_id = g.genre_id; 
 
 -- Q17
-SELECT o.order_date, o.order_date,
-CONCAT(c.first_name, ' ', c.last_name) AS customer_name 
+SELECT o.order_date, o.order_date, CONCAT(c.first_name, ' ', c.last_name) AS customer_name 
 FROM orders o
 JOIN customers c 
 ON o.customer_id = c.customer_id;
 
+-- Q18
+SELECT b.title, oi.quantity, oi.unit_price
+FROM order_items oi
+JOIN books b
+ON oi.book_id = b.book_id;
+
+-- Q19
+SELECT a.author_id, CONCAT(a.first_name,' ',a.last_name) AS author_name, COUNT(b.book_id) AS books_written
+FROM authors a
+LEFT JOIN books b
+ON a.author_id = b.author_id
+GROUP BY a.author_id, a.first_name, a.last_name;
+
+-- Q20
+SELECT CONCAT(c.first_name,' ',c.last_name) AS customer_name, COUNT(o.order_id) AS total_orders
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name;
+
+-- Q21
+SELECT b.title, ROUND(AVG(r.rating),1) AS average_rating
+FROM books b
+JOIN reviews r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title;
 
